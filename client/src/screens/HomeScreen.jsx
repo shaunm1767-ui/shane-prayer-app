@@ -1,3 +1,5 @@
+import MemorialAnnouncement from "../components/MemorialAnnouncement";
+import GarudaPurana from "../components/GarudaPurana";
 import { useState } from "react";
 import {
   hinduFestivals2026,
@@ -22,6 +24,9 @@ export default function HomeScreen() {
           <h1 style={styles.title}>SATSANG GUIDANCE</h1>
           <p style={styles.subtitle}>Wisdom for everyday life</p>
         </section>
+
+        <MemorialAnnouncement />
+<GarudaPurana />
 
         <section style={{ ...styles.card, ...styles.specialCard }}>
           <div style={styles.iconWrap}>{"\u{1F6D5}"}</div>

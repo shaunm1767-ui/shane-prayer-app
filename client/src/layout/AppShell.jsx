@@ -2,6 +2,7 @@
 
 import BottomNav from "./BottomNav";
 import NowPlayingBar from "../components/NowPlayingBar";
+import MemorialAnnouncement from "../components/MemorialAnnouncement";
 
 import HomeScreen from "../screens/HomeScreen";
 import ListenScreen from "../screens/ListenScreen";
@@ -9,8 +10,29 @@ import PrayScreen from "../screens/PrayScreen";
 import SupportScreen from "../screens/SupportScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 
+const MEMORIAL_KEY = "shane_memorial_2026_seen";
+
 export default function AppShell() {
   const [tab, setTab] = useState("pray");
+
+  const [showMemorial, setShowMemorial] = useState(() => {
+    try {
+      return localStorage.getItem(MEMORIAL_KEY) !== "true";
+    } catch {
+      return true;
+    }
+  });
+
+  const dismissMemorial = () => {
+    try {
+      localStorage.setItem(MEMORIAL_KEY, "true");
+    } catch {
+      // Continue even if local storage is unavailable.
+    }
+
+    setShowMemorial(false);
+    setTab("pray");
+  };
 
   const renderScreen = () => {
     switch (tab) {
@@ -33,6 +55,16 @@ export default function AppShell() {
         return <HomeScreen />;
     }
   };
+
+  if (showMemorial) {
+    return (
+      <div style={styles.memorialPage}>
+        <div style={styles.memorialContainer}>
+          <MemorialAnnouncement onClose={dismissMemorial} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={styles.shell}>
@@ -63,7 +95,22 @@ const styles = {
   content: {
     flex: 1,
     overflowY: "auto",
-    paddingBottom: 140, // room for player + nav
+    paddingBottom: 140,
     background: "#121212",
+  },
+
+  memorialPage: {
+    height: "100dvh",
+    overflowY: "auto",
+    background: "#121212",
+    color: "#ffffff",
+    padding: "18px 14px",
+    boxSizing: "border-box",
+  },
+
+  memorialContainer: {
+    width: "100%",
+    maxWidth: 460,
+    margin: "0 auto",
   },
 };

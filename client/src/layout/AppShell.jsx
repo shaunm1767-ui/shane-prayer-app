@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { useState, useEffect } from "react";
+import { initializePushNotifications } from "../services/pushNotifications";
 
 import BottomNav from "./BottomNav";
 import NowPlayingBar from "../components/NowPlayingBar";
@@ -14,6 +15,13 @@ const MEMORIAL_KEY = "shane_memorial_2026_seen";
 
 export default function AppShell() {
   const [tab, setTab] = useState("pray");
+
+  useEffect(() => {
+    let disposed = false;
+    let cleanup;
+    initializePushNotifications(() => { if (!disposed) setTab("home"); }).then(fn => { if (disposed) fn(); else cleanup = fn; });
+    return () => { disposed = true; cleanup?.(); };
+  }, []);
 
   const [showMemorial, setShowMemorial] = useState(() => {
     try {

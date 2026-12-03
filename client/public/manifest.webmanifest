@@ -1,0 +1,18 @@
+﻿{
+    "description":  "Continuing the spiritual legacy of Pundit Shane",
+    "short_name":  "Satsang",
+    "background_color":  "#191611",
+    "icons":  [
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "/shane-icon.png"
+                  }
+              ],
+    "theme_color":  "#191611",
+    "display":  "standalone",
+    "name":  "Shane Satsang",
+    "scope":  "/",
+    "start_url":  "/"
+}

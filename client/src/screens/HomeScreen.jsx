@@ -25,9 +25,47 @@ export default function HomeScreen() {
           <p style={styles.subtitle}>Wisdom for everyday life</p>
         </section>
 
-        <MemorialAnnouncement />
-<GarudaPurana />
+      <MemorialAnnouncement />
 
+<section style={{ ...styles.card, borderColor: "#d6a84b" }}>
+  <div style={styles.cardBody}>
+    <h2 style={{ ...styles.cardTitle, color: "#d6a84b" }}>
+      COME TO SATSANG
+    </h2>
+    <p style={styles.cardText}>
+      A tribute to Pundit Shane Maharaj.
+      University Hindu Temple, UDW Campus.
+    </p>
+    <a
+      href="https://www.facebook.com/share/v/1A2bfUS2DF/"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{
+        display: "block",
+        marginTop: 14,
+        padding: 12,
+        borderRadius: 12,
+        background: "#1877F2",
+        color: "#fff",
+        textAlign: "center",
+        textDecoration: "none",
+        fontWeight: 700
+      }}
+    >
+      Watch Satsang on Facebook
+    </a>
+    <p style={{
+      color: "#d6a84b",
+      textAlign: "center",
+      fontSize: 13,
+      marginBottom: 0
+    }}>
+      Live to Pray. Pray to Live.
+    </p>
+  </div>
+</section>
+
+<GarudaPurana />
         <section style={{ ...styles.card, ...styles.specialCard }}>
           <div style={styles.iconWrap}>{"\u{1F6D5}"}</div>
           <div style={styles.cardBody}>

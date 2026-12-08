@@ -69,6 +69,25 @@ export default function AppShell() {
       <div style={styles.memorialPage}>
         <div style={styles.memorialContainer}>
           <MemorialAnnouncement onClose={dismissMemorial} />
+
+<a
+  href="https://www.facebook.com/share/v/1A2bfUS2DF/"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    display: "block",
+    marginTop: 16,
+    padding: 14,
+    borderRadius: 12,
+    background: "#1877F2",
+    color: "#fff",
+    textAlign: "center",
+    textDecoration: "none",
+    fontWeight: 700
+  }}
+>
+  Watch Satsang on Facebook
+</a>
         </div>
       </div>
     );
